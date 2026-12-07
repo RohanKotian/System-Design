@@ -1,0 +1,93 @@
+class Car{
+    protected String brand;
+    protected String model;
+    protected boolean isEngineOn;
+    protected int currentSpeed;
+
+    public Car(String brand, String model){
+        this.brand = brand;
+        this.model = model;
+        isEngineOn = false;
+        currentSpeed = 0;
+    }
+
+    public void startEngine(){
+        isEngineOn = true;
+        System.out.println(brand + " " + model + " : Engine turned on");
+    }
+    
+    public void accelerate(){
+        if(!isEngineOn){
+            System.out.println(brand + " " + model + " : Engine is off! Cannot accelerate.");
+            return;
+        }
+        currentSpeed += 20;
+        System.out.println(brand + " " + model + " : Car accelerated to " + currentSpeed + " kmph");        
+    }
+
+    public void brake(){
+        currentSpeed -= 20;
+        if(currentSpeed < 0) currentSpeed = 0;
+        System.out.println(brand + " " + model + " : Braking! Speed is now: " + currentSpeed + " kmph");   
+    }
+
+    public void stopEngine(){
+        isEngineOn = false;
+        currentSpeed = 0;
+        System.out.println(brand + " " + model + " : Engine turned off." );
+    }
+};
+
+class ManualCar extends Car{
+    private int currentGear;
+
+    public ManualCar(String brand, String model){
+        super(brand, model);
+        this.currentGear = 0;
+    }
+
+    public void shiftGear(int gear){
+        if(!isEngineOn){
+            System.out.println(brand + " " + model + " : Engine is off! Cannot shift gear.");
+        }
+
+        currentGear = gear;
+        System.out.println(brand + " " + model + " : Shifted to gear: " + currentGear);
+    }
+};
+
+class ElectricCar extends Car{
+    private int batteryLevel;
+
+        public ElectricCar(String brand, String model){
+        super(brand, model);
+        this.batteryLevel = 0;
+    }
+
+    public void chargeBattery(){
+        batteryLevel = 100;
+        System.out.println(brand + " " + model + " : Battery fully charged. Battery Level: " + batteryLevel);
+    }
+}
+
+public class Inheritance{
+    public static void main(String args[]){
+        ManualCar myManualCar = new ManualCar("Mclaren", "P1");
+
+        myManualCar.startEngine();
+        myManualCar.shiftGear(1);
+        myManualCar.accelerate();
+        myManualCar.brake();
+        myManualCar.stopEngine();
+
+        System.out.println("-----------------------------");
+
+        ElectricCar myElectricCar = new ElectricCar("Tesla", "Roadster");
+
+        myElectricCar.chargeBattery();
+        myElectricCar.startEngine();
+        myElectricCar.accelerate();
+        myElectricCar.brake();
+        myElectricCar.stopEngine();
+    }
+}
