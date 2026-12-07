@@ -30,7 +30,7 @@ class SportsCar implements Car{
             System.out.println(brand + " " + model + " : Engine is off! Cannot shift gear.");
         }
         currentGear = gear;
-        System.out.println(brand + " " + model + " : Shifted to gear: " + gear);
+        System.out.println(brand + " " + model + " : Shifted to gear: " + currentGear);
     }
     
     @Override 
