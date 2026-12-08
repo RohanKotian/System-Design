@@ -1,4 +1,4 @@
-class Car{
+abstract class Car{
     protected String brand;
     protected String model;
     protected boolean isEngineOn;
