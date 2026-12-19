@@ -1,5 +1,8 @@
 *.class
 *.exe
+*.txt
+*.drawio
+*.drawio.bkp
 target/
 out/
 .idea/
